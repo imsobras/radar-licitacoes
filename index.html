@@ -103,12 +103,15 @@ button{user-select:none}
 @media(max-width:1000px){.corpo{grid-template-columns:minmax(0,1fr);gap:14px}details.filtros>summary{display:block;cursor:pointer;font-weight:600;background:var(--folha);border:1px solid #9fadab;border-radius:6px;padding:10px 14px}details.filtros>summary::after{content:"mostrar \25BE";float:right;font-weight:400}details.filtros[open]>summary::after{content:"esconder \25B4"}details.filtros[open]>summary{margin-bottom:14px}}
 @media(max-width:800px){header{padding:12px 0}header p{display:none}.acoes button{font-size:.95rem;padding:8px 6px}.pe .dica{flex:1 1 100%;margin:0}.pe .nota{flex:1 1 100%}}
 .dupla input{font-size:1rem}dialog{max-height:calc(100dvh - 24px)}dialog summary{min-height:44px;padding-top:10px}@media(max-width:800px){.dados a{display:inline-block;padding:10px 0}}
+.topo label{flex-wrap:wrap;max-width:100%}.topo select{max-width:100%}.dados a{max-width:100%;overflow-wrap:anywhere}
+#desfaz{flex-wrap:nowrap}#desfaz button{flex:none}.item.recusada .miolo{opacity:.9}.mais,.nota summary{min-height:44px;padding-top:10px}
+@media(max-width:800px){header p{display:block;margin:0;font-size:.85rem}.acoes{gap:6px}.acoes button{font-size:.875rem;padding:8px 4px}.pe>.dica{display:none}}
 .prazo strong{display:block;font-size:1.05rem}.pe .nota[open]{order:9}
 </style>
 </head>
 <body>
 <header><div class="dentro">
- <div><h1>Radar de Licitações</h1><p>Licitações com prazo aberto, direto do portal oficial (PNCP)</p></div>
+ <div><h1>Radar de Licitações</h1><p>Página particular, sem ligação com o governo. Dados públicos do PNCP.</p></div>
  <div class="acoes"><button id="bAtualizar" class="forte">Atualizar agora</button><button id="bResumo">Resumo da semana</button><button id="bAjustes">Ajustes</button></div>
 </div></header>
 <main class="dentro">
@@ -116,29 +119,29 @@ button{user-select:none}
  <div class="situacao" id="situacao" aria-live="polite"></div>
  <div class="corpo">
   <details class="filtros" id="filtros" open><summary>Filtros</summary>
+   <div class="grupo"><label for="fMarca">Minhas marcações</label><select id="fMarca"><option value="">Todas, menos “Não serve”</option><option value="nenhuma">Ainda não marquei</option><option value="interessa">Interessa</option><option value="visto">Já vi</option><option value="naoserve">Não serve</option></select></div>
    <div class="grupo"><label for="fTipo">Tipo</label><select id="fTipo"><option value="meus">O que eu vendo</option><option value="compra">Todas as compras</option><option value="servico">Serviço</option><option value="obra">Obra e engenharia</option><option value="outro">Outros</option><option value="">Todos os tipos</option></select></div>
    <div class="grupo"><label for="fCidade">Cidade</label><select id="fCidade"></select></div>
    <div class="grupo"><label for="fPrazo">Prazo</label><select id="fPrazo"><option value="">Qualquer prazo</option><option value="ate7">Fecha em até 7 dias</option><option value="ate15">Fecha em até 15 dias</option><option value="mais7">Tenho mais de 7 dias</option><option value="mais15">Tenho mais de 15 dias</option></select></div>
    <div class="grupo"><span class="rot">Valor em reais</span><div class="dupla"><label>De<input type="text" id="fMin" inputmode="decimal" autocomplete="off"></label><label>Até<input type="text" id="fMax" inputmode="decimal" autocomplete="off"></label></div><p class="dica" id="fLido" role="status" style="margin:4px 0"></p>
     <label class="marca"><input type="checkbox" id="fSemValor" checked>Mostrar as sem valor informado</label></div>
-   <div class="grupo"><label for="fMarca">Minhas marcações</label><select id="fMarca"><option value="">Todas, menos “Não serve”</option><option value="nenhuma">Ainda não marquei</option><option value="interessa">Interessa</option><option value="visto">Já vi</option><option value="naoserve">Não serve</option></select></div>
    <button id="bLimpar">Limpar filtros</button>
   </details>
   <section aria-label="Resultados">
-   <div class="topo"><h2 id="contagem"></h2><label>Ordem <select id="fOrdem"><option value="nota">Prioridade de leitura</option><option value="prazo">Fecha primeiro</option><option value="valor">Maior valor</option><option value="nova">Publicada por último</option></select></label></div>
+   <div class="topo"><h2 id="contagem"></h2><label>Ordem <select id="fOrdem"><option value="nota">O que ler primeiro</option><option value="prazo">Fecha primeiro</option><option value="valor">Maior valor</option><option value="nova">Publicada por último</option></select></label></div>
    <div id="desfaz" class="aviso" role="status" hidden></div>
    <div id="lista"></div>
    <div id="sairam"></div>
   </section>
  </div>
- <footer>Este programa só ajuda a achar o que ler. Ele não analisa o edital e não dá parecer jurídico. Confira sempre valor, prazo e situação no edital oficial. A proposta não é enviada por aqui nem pelo PNCP: é no site indicado no edital, com cadastro feito antes. Pode haver licitação que não está aqui, porque cidades pequenas e empresas públicas podem publicar em outro lugar.</footer>
+ <footer>Página particular, sem ligação com o governo. Este programa só ajuda a achar o que ler. Ele não analisa o edital e não dá parecer jurídico. Confira sempre valor, prazo e situação no edital oficial. A proposta não é enviada por aqui nem pelo PNCP: é no site indicado no edital, com cadastro feito antes. Só mande proposta que você consegue cumprir: desistir ou não entregar pode dar multa e proibição de vender para o governo. Algumas licitações são só para micro e pequena empresa, então confira no edital, item por item. Produto de limpeza, de higiene e água podem exigir licença sanitária ou autorização da Anvisa: confira antes de dar preço. Pode haver licitação que não está aqui, porque cidades pequenas e empresas públicas podem publicar em outro lugar.</footer>
 </main>
 <dialog id="dResumo" aria-labelledby="tR"><h2 id="tR">Resumo da semana</h2><p>Copie e cole na conversa do WhatsApp. Nada é enviado sozinho.</p><textarea id="txtResumo" readonly aria-label="Texto do resumo" rows="12"></textarea><div class="botoes"><button id="bCopiar" class="forte">Copiar resumo</button><button data-fecha>Fechar</button></div></dialog>
 <dialog id="dAjustes" aria-labelledby="tA"><h2 id="tA">Ajustes</h2>
  <h3>Onde buscar</h3><label class="marca"><input type="checkbox" id="aEstado">Estado do RJ inteiro (leva uns 5 minutos)</label>
  <h3>Cidades da sua região</h3><p class="dica">Aparecem no filtro “Só a Região dos Lagos”. Se você desmarcar o estado inteiro, a busca fica só nelas.</p><div id="aCidades"></div>
  <button id="bMaisCidade">Adicionar cidade do RJ</button> <select id="aNova" aria-label="Cidade para adicionar" hidden></select><p class="dica" id="aErro" role="status"></p>
- <h3>Faixa de valor que interessa</h3><p class="dica">Opcional. Se preencher, o valor passa a contar na nota.</p><div class="dupla"><label>De R$<input type="text" id="aMin" inputmode="decimal" autocomplete="off" style="width:100%"></label><label>Até R$<input type="text" id="aMax" inputmode="decimal" autocomplete="off" style="width:100%"></label></div><p class="dica" id="aLido" role="status"></p>
+ <h3>Faixa de valor que interessa</h3><p class="dica">Opcional. Se preencher, o valor passa a contar na ordem da lista.</p><div class="dupla"><label>De R$<input type="text" id="aMin" inputmode="decimal" autocomplete="off" style="width:100%"></label><label>Até R$<input type="text" id="aMax" inputmode="decimal" autocomplete="off" style="width:100%"></label></div><p class="dica" id="aLido" role="status"></p>
  <h3><label for="aProdutos">Produtos que você vende</label></h3><p class="dica">Uma palavra por linha. O asterisco pega as variações: “ferramenta*” acha ferramenta e ferramentas. Não precisa de acento.</p><textarea id="aProdutos"></textarea>
  <h3><label for="aTalvez">Palavras que podem ter produto seu</label></h3><p class="dica">A licitação aparece com o aviso “Talvez seja seu”.</p><textarea id="aTalvez"></textarea>
  <details style="margin-top:20px"><summary>Palavras de obra e engenharia</summary>
@@ -158,8 +161,8 @@ const PADRAO = {
     {codigo:"3300209",nome:"Araruama"},{codigo:"3300233",nome:"Armação dos Búzios"},{codigo:"3300258",nome:"Arraial do Cabo"},
     {codigo:"3300704",nome:"Cabo Frio"},{codigo:"3301876",nome:"Iguaba Grande"},{codigo:"3305208",nome:"São Pedro da Aldeia"},{codigo:"3305505",nome:"Saquarema"}],
   // Produtos: limpeza, descartáveis, ferramentas e água. Só vale quando é compra de produto.
-  produtos: ["limpeza","higienizacao","higiene","saneante*","detergente*","desinfetante*","sabao","sabonete*","alcool","papel higienico","papel toalha","saco de lixo","sacos de lixo","saco plastico","sacos plasticos","agua sanitaria","vassoura*","rodo","rodos","balde*","esponja*","lixeira*","guardanapo*","descartave*","copo*","ferramenta*","alicate*","martelo*","chave de fenda","chaves de fenda","agua mineral","agua potavel","agua envasada","agua natural","agua sem gas","garrafao","garrafoes","galao","galoes"],
-  produtosTalvez: ["material de consumo","materiais de consumo","copa e cozinha","utensilio*","ferragens","ferragem","material de construcao","materiais de construcao","rocadeira*","saco","sacos","embalage*","material de acondicionamento","materiais de acondicionamento","abrasivo*","material de pintura","materiais de pintura","shampoo*","xampu*","fralda*","epi","epis","equipamento de protecao individual","equipamentos de protecao individual"],
+  produtos: ["limpeza","material de higienizacao","materiais de higienizacao","produto de higienizacao","produtos de higienizacao","higiene","saneante*","detergente*","desinfetante*","sabao","sabonete*","alcool","papel higienico","papel toalha","saco de lixo","sacos de lixo","saco plastico","sacos plasticos","agua sanitaria","vassoura*","rodo","rodos","balde*","esponja*","lixeira*","guardanapo*","descartave*","copo*","ferramenta*","alicate*","martelo*","chave de fenda","chaves de fenda","limpa pneu","shampoo automotivo","agua mineral","agua potavel","agua envasada","agua natural","agua sem gas","garrafao","garrafoes","galao","galoes"],
+  produtosTalvez: ["material de consumo","materiais de consumo","copa e cozinha","utensilio*","ferragens","ferragem","material de construcao","materiais de construcao","rocadeira*","saco","sacos","embalage*","material de acondicionamento","materiais de acondicionamento","abrasivo*","material de pintura","materiais de pintura","shampoo*","material civil","xampu*","fralda*","epi","epis","equipamento de protecao individual","equipamentos de protecao individual"],
   fortes: ["obra","obras","engenharia","reforma*","construcao","construcoes","paviment*","repaviment*","drenagem","urbanizacao","recape*","contencao","calcamento","terraplenagem","terraplanagem","asfalt*","saneamento","esgotamento","edificac*","revitaliza*","manutencao predial","telhado*","projeto executivo","topograf*","sondagem","skatepark","pista de skate","iluminacao publica"],
   fracas: ["instalac*","implantac*","cobertura","ampliac*","praca","pracas","quadra","quadras","arquitet*","sinalizacao viaria"],
   ignorar: ["mao de obra","material de construcao","materiais de construcao","obra literaria","obras literarias","engenharia de software","engenharia clinica","reforma de pneus","reforma de moveis","reforma de mobiliario","reforma de estofados"],
@@ -182,7 +185,7 @@ function prepara(objeto){ return tiraSecretaria(semAcento(limpaObjeto(objeto)).r
 
 function classifica(item,cfg){
   const r=classificaTipo(item,cfg); let certos=[], talvez=[];
-  const p0=prepara(item.objeto), CLINICO=/\b(cirurgic|hospitalar|laborator|medic|odontolog|seringa|agulha|sonda|cateter|endotraque|esteril|hemostat|vacina)/, clinico=CLINICO.test(p0);
+  const p0=prepara(item.objeto), CLINICO=/\b(cirurgic|hospitalar|laborator|medic|odontolog|seringa|agulha|sonda|cateter|endotraque|esteril|hemostat|vacina|curativo|infusao|eletrocondutor|graxos|opme)/, clinico=CLINICO.test(p0);
   if(r.semVerbo){ // o órgão escreveu só o nome do item ("PAPEL HIGIÊNICO FOLHA DUPLA")
     const l=/\bcredenciament/.test(p0)?[]:acha(p0,cfg.produtos); if(l.length){ if(/\b(contratac|selecao|chamamento|patrocinio)/.test(p0)||clinico) talvez=l; else { certos=l; r.tipo="compra"; } }
     else if(!clinico&&!/\bcredenciament/.test(p0)) talvez=acha(p0,cfg.produtosTalvez);
@@ -195,7 +198,7 @@ function classifica(item,cfg){
     // Separa o produto ("aquisição de roçadeiras") da finalidade ("para limpeza de vias").
     const t=p0, ini=Math.max(0,t.search(INICIO_COMPRA));
     const fim=t.slice(ini).search(/ (para|destinad[oa]s?|visando|objetivando|a fim de|com vistas) /), produto=fim<0?t.slice(ini):t.slice(ini,ini+fim);
-    certos=acha(produto,cfg.produtos);
+    certos=acha(produto,cfg.produtos); r.generico=!certos.length&&/\bmateria(l|is) de consumo\s*$/.test(produto); // "material de consumo para a creche": costuma misturar vários produtos dele
     if(/\b(combustive|gasolina|diesel)/.test(t)) certos=certos.filter(p=>p!=="alcool");
     if(certos.length&&(certos.every(p=>/^ferramenta/.test(p))&&/\b(software|licencas?|plataforma|sistema informatizado)\b/.test(t)||certos.every(p=>/^(limpeza|higien)/.test(p))&&/\bservicos? (de|em) (limpeza|higien)/.test(produto)||certos.every(p=>/^descartave/.test(p))&&/\brefeic/.test(produto))){ talvez=certos; certos=[]; }
     else if(certos.length&&certos.every(p=>/^(descartave|saneante)/.test(p))&&clinico){ talvez=certos; certos=[]; } // descartável de hospital não é copo nem prato
@@ -237,9 +240,9 @@ function numero(s){ let t=String(s??"").toLowerCase().replace(/r\$|\s/g,""); if(
   t=t.includes(",")?t.replace(/\./g,"").replace(",","."):t.replace(/\.(?=\d{3}(\D|$))/g,""); return /^\d+(\.\d+)?$/.test(t)?Number(t)*x:NaN; }
 function daNota(item,c,cfg,agora){
   const faixa=cfg.valorMin!=null||cfg.valorMax!=null, maxT=faixa?50:60, maxP=faixa?30:40, m=[];
-  m.push([!c.meu?0:c.meuTalvez?maxT/2:maxT,maxT,!c.meu?"o texto não fala dos produtos que você vende":c.meuTalvez?"pode ter produto seu (achei: "+c.achei.join(", ")+")":"é compra de produto que você vende (achei: "+c.achei.slice(0,5).join(", ")+")"]);
+  m.push([!c.meu?0:c.meuTalvez?Math.round(maxT*(c.generico?.7:.5)):maxT,maxT,!c.meu?"o texto não fala dos produtos que você vende":c.meuTalvez?(c.generico?"texto genérico, que costuma misturar vários produtos (":"pode ter produto seu (")+"achei: "+c.achei.join(", ")+")":"é compra de produto que você vende (achei: "+c.achei.slice(0,5).join(", ")+")"]);
   const d=diasAte(item.encerramento,agora);
-  const parada=item.situacaoId===4, f=d==null||parada?0:d>=15?1:d>=8?.7:d>=3?.35:0;
+  const parada=item.situacaoId===4, f=d==null||parada?0:d>=15?1:d>=8?.7:.35;
   m.push([Math.round(maxP*f),maxP,parada?"licitação suspensa: a data pode mudar":d==null?"prazo não informado":d>=15?"15 dias ou mais para se preparar":d>=8?"de 8 a 14 dias para se preparar":d>=3?"só de 3 a 7 dias para se preparar":"menos de 3 dias para se preparar"]);
   if(faixa){ const v=Number(item.valor), dentro=temValor(item)&&v>=(cfg.valorMin??0)&&v<=(cfg.valorMax??Infinity);
     m.push([dentro?20:0,20,!temValor(item)?"valor não informado":dentro?"valor dentro da sua faixa":"valor fora da sua faixa"]); }
@@ -283,6 +286,7 @@ function criaBusca({fetch,dormir,agora}){
       if(j&&(!Array.isArray(j.data)||typeof j.totalRegistros!=="number"||typeof j.totalPaginas!=="number")) throw new Error("o portal mandou uma resposta diferente do esperado"); return j; };
     do{
       const j=await pega(pagina);
+      if(codigo==="RJ"&&pagina===1&&!j?.totalRegistros) throw new Error("o portal respondeu que não há nada aberto no estado, o que não é normal"); // não troca a lista boa por uma vazia
       if(j===null){ if(pagina===1&&volta===1) return []; const a=pagina>1&&await pega(pagina-1); if(a){ junta(a); total=a.totalRegistros; } else sumiu=true; break; } // a última página deixou de existir enquanto eu lia
       junta(j);
       // A lista andou enquanto eu lia: quem estava no começo desta página pode ter ido para a anterior.
@@ -310,6 +314,7 @@ const regiao=()=>cfg().cidades.filter(c=>!c.desligada);
 const ativas=()=>cfg().estado?[{codigo:"RJ",nome:"Estado do RJ"}]:regiao(); // o que é consultado no portal
 const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const dataTxt=s=>{ const m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(s||""); return m?`${m[3]}/${m[2]}/${m[1]} às ${m[4]}:${m[5]}`:"não informado"; };
+const semana=s=>{ const t=Date.parse(String(s||"").slice(0,10)+"T12:00:00Z"); return isNaN(t)?"em ":["domingo","segunda","terça","quarta","quinta","sexta","sábado"][new Date(t).getUTCDay()]+", "; };
 const quando=ms=>new Date(ms).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(",", " às");
 const hoje=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
 const NOMES={interessa:"Interessa",naoserve:"Não serve",visto:"Já vi"};
@@ -319,7 +324,10 @@ const ABA=(()=>{ const n=Math.random().toString(36).slice(2); try{ return sessio
 let tela=null, dormiu=false;
 async function acende(){ if(tela||document.hidden) return; try{ tela=await navigator.wakeLock.request("screen"); tela.addEventListener("release",()=>tela=null); if(!buscando) apaga(); }catch{ tela=null; } }
 function apaga(){ try{ tela?.release(); }catch{} tela=null; }
-let buscando=null, esperaAba=0; const abertos={texto:new Set(),nota:new Set()}; // o que ele abriu continua aberto quando a lista se redesenha
+let buscando=null, esperaAba=0, dedo=0; // dedo = hora em que ele encostou na tela: espera soltar para refazer a lista, senão o toque se perde
+addEventListener("pointerdown",()=>dedo=Date.now(),true); for(const e of ["pointerup","pointercancel"]) addEventListener(e,()=>setTimeout(()=>dedo=0,60),true);
+function calma(){ if(Date.now()-dedo<2000){ desenhaSituacao(); setTimeout(calma,150); } else desenha(); }
+ const abertos={texto:new Set(),nota:new Set()}; // o que ele abriu continua aberto quando a lista se redesenha
 const alterna=(c,id,on)=>on?c.add(id):c.delete(id);
 
 function uso(campo){ const u=le("uso",{}); const d=u[hoje()]??={aberturas:0,links:0}; d[campo]++; grava("uso",u); }
@@ -344,12 +352,12 @@ async function atualizar(manual){
       const estado=c.codigo==="RJ", primeira=!d[c.codigo]?.ok;
       buscando=estado?"Consultando o estado do RJ. Leva uns 5 minutos. Pode ir usando, mas deixe esta página aberta.":`Consultando ${c.nome} (${n+1} de ${fila.length}). O portal costuma levar uns 20 segundos por cidade.`; desenha();
       if(seguidas>=3){ gravaCidade(c.codigo,{erro:"não tentei, porque o portal falhou em 3 cidades seguidas",tentou:Date.now()}); continue; }
-      const g=le("meio",{}), inicio=g.codigo===c.codigo&&Math.abs(Date.now()-g.t)<2*3600e3&&Array.isArray(g.itens)&&g.itens.every(i=>i?.id)&&g.pagina>=1&&g.total>=0?g:null; // continua de onde parou
+      const g=le("meio",{}), inicio=g.codigo===c.codigo&&Math.abs(Date.now()-g.t)<REGRAS.validadeHoras*3600e3&&Array.isArray(g.itens)&&g.itens.every(i=>i?.id)&&g.pagina>=1&&g.total>=0?g:null; // continua de onde parou
       try{ const itens=await buscaCidade(c.codigo,(lidos,pag,de,total)=>{
           if(de===1) return;
           grava("meio",{codigo:c.codigo,itens:lidos,pagina:pag,total,t:Date.now()});
           buscando=`Consultando ${c.nome}: parte ${pag} de ${de}. Leva uns 5 minutos no total. Pode ir usando, mas deixe esta página aberta.`;
-          if(primeira){ if(lidos.length>=(guardado()[c.codigo]?.itens?.length||0)) gravaCidade(c.codigo,{itens:lidos,parte:`${pag} de ${de}`}); desenha(); } else desenhaSituacao(); // se já há lista completa, só troca quando a nova terminar
+          if(primeira){ if(lidos.length>=(guardado()[c.codigo]?.itens?.length||0)) gravaCidade(c.codigo,{itens:lidos,parte:`${pag} de ${de}`}); calma(); } else desenhaSituacao(); // se já há lista completa, só troca quando a nova terminar
         },inicio);
         grava("meio",{}); gravaCidade(c.codigo,{itens,ok:Date.now(),tentou:Date.now(),erro:null,parte:null}); seguidas=0; }
       catch(e){ gravaCidade(c.codigo,{erro:e.message,tentou:Date.now()}); seguidas++; }
@@ -391,22 +399,22 @@ function desenhaSituacao(){
     const zero=boas.filter(c=>!d[c.codigo].itens.some(i=>aberta(i,Date.now()))); if(zero.length) s.append(el("p","Sem nada aberto no PNCP: "+zero.map(c=>c.nome).join(", ")+".")); }
 }
 function cartao(i){
-  const a=el("article",null,"item"+(i.marca==="naoserve"?" recusada":""));
+  const a=el("article",null,"item"+(i.marca==="naoserve"?" recusada":"")); a.setAttribute("aria-label",(i.c.achei[0]||"Licitação")+", "+i.cidade);
   const p=el("div",null,"prazo"+(i.dias==null?"":i.dias<3?" urgente":i.dias<8?" curto":""));
   if(i.situacaoId===4) p.append(el("strong","Suspensa"),el("br"),"a data pode mudar"); else if(i.dias==null) p.append("Prazo não informado"); else if(i.dias<=0) p.append(el("b","Hoje"),"fecha às "+i.encerramento.slice(11,16)); else p.append(el("b",i.dias),i.dias===1?"dia restante":"dias restantes");
   const m=el("div",null,"miolo"), l=el("div",null,"linha1");
   const prod=grafia(i.objeto,i.c.achei).slice(0,3).join(", "); if(prod) l.append(el("span",(i.c.meuTalvez?"Talvez seja seu: ":"")+(i.c.meuTalvez?prod:prod[0].toUpperCase()+prod.slice(1)),"produto"+(i.c.meuTalvez?" talvez":""))); else l.append(el("span",i.cidade,"cidade"));
-  l.append(temValor(i)?el("span","Estimado: "+brl(i.valor),"valor"):el("span","Valor não informado","valor sem")); m.append(l); const dl=el("p",null,"dados"); if(prod) dl.append(el("b",i.cidade)," · "); dl.append(`Fecha em ${dataTxt(i.encerramento)}`); m.append(dl);
+  l.append(temValor(i)?el("span","Estimado: "+brl(i.valor),"valor"):el("span","Valor não informado","valor sem")); m.append(l); const dl=el("p",null,"dados"); if(prod) dl.append(el("b",i.cidade)," · "); dl.append(i.situacaoId===4?`Data marcada antes: ${dataTxt(i.encerramento)}. Espere o órgão remarcar.`:`Fecha ${semana(i.encerramento)}${dataTxt(i.encerramento)}`); m.append(dl);
   const txt=limpaObjeto(i.objeto)||"Objeto não informado", o=el("p",txt,"objeto"); m.append(o);
   if(txt.length>90){ const b=el("button",null,"mais"), poe=on=>{ o.classList.toggle("curto",!on); b.textContent=on?"Mostrar menos":"Ler tudo"; b.setAttribute("aria-expanded",String(on)); alterna(abertos.texto,i.id,on); }; poe(abertos.texto.has(i.id)); b.onclick=()=>poe(!abertos.texto.has(i.id)); m.append(b); }
   const uni=i.unidade&&semAcento(i.unidade).replace(/ rj$/,"")!==semAcento(i.orgao)?i.unidade:""; m.append(el("p",[uni&&/^municipio\b/.test(semAcento(i.orgao))?"":i.orgao,uni,i.modalidade].filter(Boolean).join(" · "),"dados"));
   
   if(i.c.duvida) m.append(el("span","Confira se é mesmo obra ou engenharia","selo"));
   if(i.situacaoId!==1) m.append(" ",el("span",i.situacaoId===4?"Suspensa: parada por enquanto. A data pode mudar":"Situação no portal: "+(i.situacao||"não informada"),"selo"));
-  if(i.srp) m.append(" ",el("span","Registro de preços: o órgão pode comprar menos ou não comprar nada","selo"));
+  if(i.srp) m.append(" ",el("span","Registro de preços: compra não garantida","selo"));
   if(i.modalidadeId===8) m.append(" ",el("span","Dispensa: compra mais rápida. Pode ter lances no mesmo dia em que fecha","selo"));
   if(valorUnitario(i)) m.append(" ",el("span","Valor baixo: pode ser o preço de uma unidade","selo"));
-  const n=el("details",null,"nota"); n.open=abertos.nota.has(i.id); n.ontoggle=()=>alterna(abertos.nota,i.id,n.open); n.append(el("summary",`Prioridade ${i.nota.total} de 100`)); const u=el("ul"); for(const [v,x,t] of i.nota.motivos) u.append(el("li",`${v} de ${x} pontos: ${t}`)); n.append(u,el("p","A nota só ajuda a escolher o que ler primeiro. Não é chance de ganhar, nem quer dizer que sua empresa pode participar: isso depende dos documentos pedidos no edital."),el("p","Os dias são corridos e valem para a proposta. Para tirar dúvida ou contestar o edital, o prazo acaba antes: em regra, 3 dias úteis antes da abertura."));
+  const n=el("details",null,"nota"); n.open=abertos.nota.has(i.id); n.ontoggle=()=>alterna(abertos.nota,i.id,n.open); n.append(el("summary","Por que está nesta posição")); const u=el("ul"); for(const [v,x,t] of i.nota.motivos) u.append(el("li",`${v} de ${x} pontos: ${t}`)); n.append(u,el("p","A ordem só ajuda a escolher o que ler primeiro. Não é chance de ganhar, nem quer dizer que sua empresa pode participar: isso depende dos documentos pedidos no edital."),el("p","Os dias são corridos e valem para a proposta. Para tirar dúvida ou contestar, o prazo acaba antes. Em licitação comum, é até 3 dias úteis antes do dia da disputa. Em empresa pública pode ser 5. Em dispensa, vale o que está no aviso. Só conta dia em que o órgão funciona."));
   const so=siteOrigem(i); if(so){ const p2=el("p","Site indicado pelo órgão: ","dados"), a2=el("a",so.nome); a2.href=so.url; a2.target="_blank"; a2.rel="noopener noreferrer"; p2.append(a2); m.append(p2); }
   const f=el("div",null,"pe"), k=el("a","Abrir no portal oficial","oficial"); k.href=linkOficial(i); k.target="_blank"; k.rel="noopener"; k.onclick=()=>uso("links"); f.append(k,el("span","Marque uma:","dica"));
   for(const [cod,nome] of Object.entries(NOMES)){ const b=el("button",nome); b.dataset.id=i.id; b.dataset.m=cod; b.setAttribute("aria-pressed",String(i.marca===cod)); b.onclick=()=>{ if(Math.abs(Date.now()-ultimaMarca)<700&&(!ultimoId||ultimoId===i.id)) return; ultimaMarca=Date.now(); marca(i,cod); ultimoId=[...document.querySelectorAll("#lista button[data-id]")].some(x=>x.dataset.id===i.id)?i.id:""; }; f.append(b); }
@@ -416,7 +424,7 @@ function cartao(i){
 let ultimaMarca=0, ultimoId=""; // clique duplo não marca duas vezes. Se o cartão saiu da lista, trava todos, porque outro ocupou o lugar dele
 function marca(i,cod){ const x=le("marcas",{}), antes=x[i.id]; if(x[i.id]?.m===cod) delete x[i.id]; else x[i.id]={m:cod,em:Date.now(),objeto:limpaObjeto(i.objeto).replace(/^(.{1,140})\s.*$/,(a,b)=>a.length>140?b+"…":a),cidade:i.cidade,link:linkOficial(i),fim:i.encerramento}; grava("marcas",x);
   const z=$("desfaz"), some=x[i.id]?.m==="naoserve"&&$("fMarca").value!=="naoserve"; z.hidden=!some; z.replaceChildren();
-  if(some){ const b=el("button","Desfazer"); b.onclick=()=>{ ultimaMarca=Date.now(); ultimoId=""; const y=le("marcas",{}); if(antes) y[i.id]=antes; else delete y[i.id]; grava("marcas",y); z.hidden=true; desenha(); }; z.append(el("p",`Marcada “Não serve” e tirada da lista (${i.cidade}).`),b); desenha(); b.focus({preventScroll:true}); return; }
+  if(some){ const b=el("button","Desfazer"); b.onclick=()=>{ ultimaMarca=Date.now(); ultimoId=""; const y=le("marcas",{}); if(antes) y[i.id]=antes; else delete y[i.id]; grava("marcas",y); z.hidden=true; desenha(); }; z.append(el("p",`Tirada da lista (${i.cidade}).`),b); desenha(); b.focus({preventScroll:true}); return; }
   desenha(); [...document.querySelectorAll("#lista button[data-id]")].find(b=>b.dataset.id===i.id&&b.dataset.m===cod)?.focus(); }
 // Marcadas com "Interessa" que não estão mais na lista: ficam guardadas aqui, para ele não achar que sumiram.
 function desenhaSairam(t){
@@ -439,7 +447,7 @@ const LOTE=60; let mostrar=LOTE;
 function desenha(){
   desenhaSituacao(); const t=todas(); desenhaCidades(t); const l=filtra(t).sort(ORDENS[$("fOrdem").value]), L=$("lista"), sairam=desenhaSairam(t);
   const lido=(a,b)=>[["de",a],["até",b]].map(([p,id])=>{ const v=numero($(id).value); return v===null?"":isNaN(v)?`não entendi o valor “${p}”, então ele não está valendo`:`${p} ${brl(v)}`; }).filter(Boolean).join(", "); $("fLido").textContent=numero($("fMin").value)>numero($("fMax").value)&&$("fMax").value.trim()?"O “De” está maior que o “Até”. Troque os valores.":lido("fMin","fMax")&&"Mostrando "+lido("fMin","fMax");
-  $("contagem").textContent=t.length?buscando&&ativas().some(c=>!guardado()[c.codigo]?.ok)?`${l.length} até agora. A busca ainda não acabou.`:`${l.length} ${l.length===1?"licitação":"licitações"} na lista`:"";
+  $("contagem").textContent=t.length?buscando&&ativas().some(c=>!guardado()[c.codigo]?.ok)?`${l.length} até agora. A busca ainda não acabou.`:$("fTipo").value==="meus"&&l.some(i=>i.c.meuTalvez)?`${l.filter(i=>!i.c.meuTalvez).length} do que você vende e ${l.filter(i=>i.c.meuTalvez).length} para conferir`:`${l.length} ${l.length===1?"licitação":"licitações"} na lista`:"";
   const idDe=e=>e.querySelector("[data-id]")?.dataset.id, ancora=scrollY>0&&[...L.children].find(e=>e.getBoundingClientRect().bottom>60), aId=ancora&&idDe(ancora), aTopo=ancora&&ancora.getBoundingClientRect().top;
   L.replaceChildren(...l.slice(0,mostrar).map(cartao));
   if(aId){ const e=[...L.children].find(e=>idDe(e)===aId); if(e) scrollBy(0,e.getBoundingClientRect().top-aTopo); }
@@ -488,7 +496,7 @@ function acorda(e){ if(document.hidden){ dormiu=true; return; } if(buscando) ace
   if(!document.querySelector("dialog[open]")&&(e?.type==="visibilitychange"||!$("lista").contains(document.activeElement))) desenha();
   const d=guardado(); if(dormiu&&!buscando||!ativas().some(c=>d[c.codigo]?.erro&&Date.now()-d[c.codigo].tentou<30*60e3)) atualizar(false); if(!buscando) dormiu=false; } // se o portal falhou, espera meia hora; se foi a tela que apagou, continua na hora
 document.addEventListener("visibilitychange",acorda); setInterval(()=>acorda(),5*60e3);
-if(matchMedia("(max-width:1000px)").matches) $("filtros").open=false;
+const estreita=matchMedia("(max-width:1000px)"); $("filtros").open=!estreita.matches; estreita.onchange=()=>{ if(!estreita.matches) $("filtros").open=true; }; // na tela larga não há botão para abrir os filtros
 uso("aberturas"); desenha(); atualizar(false); window.radarPronto=true;
 </script>
 <script>
