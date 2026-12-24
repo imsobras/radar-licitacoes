@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>Radar de Licitações</title>
+<style>
+:root{--papel:#f3f5f4;--folha:#fff;--tinta:#17262b;--fraca:#55666c;--linha:#d5dddb;--verde:#0b6b57;--verde-claro:#e0f0eb;--barro:#a63d1c;--barro-claro:#fbe9e2;--ocre:#7a5200;--ocre-claro:#fbf0d3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.dupla label{min-width:0}.dupla input{width:100%;min-width:0}
+#desfaz{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#desfaz p{margin:0}#sairam .item{display:block}#sairam h2{font-size:1.1rem;margin:20px 0 10px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:100%/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,select,input[type=number],input[type=text],textarea{border:1px solid #9fadab;background:var(--folha);border-radius:6px;padding:8px 12px;min-height:44px}
+textarea{width:100%;min-height:150px}
+:focus-visible{outline:3px solid #2b7fd0;outline-offset:2px}
+a{color:var(--verde)}
+.dentro{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--tinta);color:#fff;padding:18px 0}
+header .dentro{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:1.5rem;line-height:1.2;margin:0}
+header p{margin:2px 0 0;color:#c3d0d0;font-size:.95rem}
+.acoes{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.acoes button{background:transparent;border-color:#718489;color:#fff}
+.acoes .forte{background:#fff;color:var(--tinta);border-color:#fff;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+.aviso{border-left:5px solid var(--barro);background:var(--barro-claro);padding:12px 16px;margin:16px 0 0}
+.aviso p{margin:0 0 4px}
+.situacao{padding:14px 0 0;font-size:.95rem;color:var(--fraca)}
+.situacao p{margin:0}
+.corpo{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding-top:18px;padding-bottom:60px;align-items:start}
+.filtros label,.filtros .rot{display:block;font-weight:600;font-size:.95rem;margin:0 0 4px}
+.filtros .grupo{margin-bottom:16px}
+.filtros select,.filtros input[type=number]{width:100%}
+.filtros .marca,.marca{display:flex;gap:8px;align-items:center;font-weight:400;min-height:36px}
+.marca input{width:20px;height:20px;flex:none;accent-color:var(--verde)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dupla label{font-weight:400}
+details.filtros>summary{display:none}
+.topo{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.topo h2{font-size:1.15rem;margin:0}
+.topo label{display:flex;align-items:center;gap:8px}
+.item{display:grid;grid-template-columns:104px minmax(0,1fr);background:var(--folha);border:1px solid var(--linha);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.prazo{background:var(--verde-claro);color:#084f41;padding:16px 8px;text-align:center;line-height:1.25;font-size:.9rem}
+.prazo b{display:block;font-size:2rem;line-height:1.1}
+.prazo.curto{background:var(--ocre-claro);color:var(--ocre)}
+.prazo.urgente{background:var(--barro-claro);color:var(--barro)}
+.miolo{padding:14px 18px 16px;min-width:0}
+.linha1{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.cidade{font-weight:600}
+.valor{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.valor.sem{font-weight:400;font-size:.95rem;color:var(--fraca)}
+.objeto{margin:6px 0;overflow-wrap:anywhere;max-width:75ch}
+.objeto.curto{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mais{border:0;background:none;padding:0;min-height:32px;color:var(--verde);text-decoration:underline}
+.dados{color:var(--fraca);font-size:.93rem;margin:4px 0}
+.selo{display:inline-block;background:var(--ocre-claro);color:var(--ocre);border-radius:4px;padding:2px 8px;font-size:.9rem;margin:4px 0}
+.nota{margin:8px 0;font-size:.95rem}
+.nota summary{cursor:pointer;min-height:32px}
+.nota ul{margin:4px 0;padding-left:22px}
+.nota p{margin:4px 0;color:var(--fraca)}
+.pe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pe .oficial{background:var(--verde);color:#fff;text-decoration:none;border-radius:6px;padding:9px 14px;min-height:44px;font-weight:600}
+.pe button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.item.recusada .miolo{opacity:.72}
+.vazio{background:var(--folha);border:1px dashed #9fadab;border-radius:8px;padding:24px}
+dialog{border:0;border-radius:10px;padding:22px;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:inherit}
+dialog::backdrop{background:#0b1a1fa6}
+dialog h2{margin:0 0 8px}dialog h3{margin:20px 0 4px;font-size:1.05rem}
+dialog p{margin:4px 0 8px}
+.botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.botoes .forte{background:var(--verde);border-color:var(--verde);color:#fff;font-weight:600}
+.dica{color:var(--fraca);font-size:.93rem}
+footer{color:var(--fraca);font-size:.93rem;border-top:1px solid var(--linha);padding:16px 0 40px}
+@media(max-width:800px){
+ .dentro{padding:0 14px}.corpo{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}
+ .acoes{margin-left:0;width:100%}.acoes button{flex:1 1 auto;padding:8px}
+ details.filtros>summary{display:block;cursor:pointer;font-weight:600;background:var(--folha);border:1px solid #9fadab;border-radius:6px;padding:10px 14px}
+ details.filtros[open]>summary{margin-bottom:14px}
+ .item{grid-template-columns:minmax(0,1fr)}
+ .prazo{display:flex;gap:8px;align-items:baseline;text-align:left;padding:8px 14px}.prazo b{font-size:1.4rem;display:inline}
+ .miolo{padding:12px 14px 14px}.pe .oficial{flex:1 1 100%;text-align:center}.pe button{flex:1 1 auto;padding:8px 6px}
+}
+ /* cartões, espera e telas estreitas */
+button{user-select:none}
+#desfaz{position:fixed;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);margin:0;border:0;border-radius:8px;background:var(--tinta);color:#fff;box-shadow:0 4px 18px #0005}
+#desfaz button{background:#fff;color:var(--tinta);border-color:#fff;font-weight:600}
+:focus-visible{outline-color:#1b62b0;box-shadow:0 0 0 2px #fff}
+.espera{background:var(--folha);border:1px solid var(--linha);border-radius:8px;padding:12px 16px;color:var(--tinta);font-size:1rem}
+.espera progress{width:100%;height:14px;margin-top:8px;accent-color:var(--verde)}
+.objeto{margin:4px 0;font-size:.97rem}.objeto.curto{-webkit-line-clamp:2}
+.produto{font-weight:700;font-size:1.12rem}.produto.talvez{color:var(--ocre)}
+.dados{margin:2px 0}.dados b{color:var(--tinta);font-weight:600}
+.miolo{padding:12px 18px 12px}.mais{min-height:36px}
+.pe{margin-top:8px}.pe .dica{margin-left:4px}.pe .nota{margin:0 0 0 auto}.pe .nota[open]{flex:1 1 100%}.nota summary{min-height:36px;padding-top:6px}
+.filtros .marca,.marca{min-height:44px}
+#dAjustes .botoes{position:sticky;bottom:-22px;background:var(--folha);border-top:1px solid var(--linha);margin:18px -22px -22px;padding:12px 22px}
+#dAjustes .botoes p{flex:1 1 100%;margin:0}#dAjustes .botoes p:empty{display:none}
+@media(max-width:1000px){.corpo{grid-template-columns:minmax(0,1fr);gap:14px}details.filtros>summary{display:block;cursor:pointer;font-weight:600;background:var(--folha);border:1px solid #9fadab;border-radius:6px;padding:10px 14px}details.filtros>summary::after{content:"mostrar \25BE";float:right;font-weight:400}details.filtros[open]>summary::after{content:"esconder \25B4"}details.filtros[open]>summary{margin-bottom:14px}}
+@media(max-width:800px){header{padding:12px 0}header p{display:none}.acoes button{font-size:.95rem;padding:8px 6px}.pe .dica{flex:1 1 100%;margin:0}.pe .nota{flex:1 1 100%}}
+.dupla input{font-size:1rem}dialog{max-height:calc(100dvh - 24px)}dialog summary{min-height:44px;padding-top:10px}@media(max-width:800px){.dados a{display:inline-block;padding:10px 0}}
+.prazo strong{display:block;font-size:1.05rem}.pe .nota[open]{order:9}
+</style>
+</head>
+<body>
+<header><div class="dentro">
+ <div><h1>Radar de Licitações</h1><p>Licitações com prazo aberto, direto do portal oficial (PNCP)</p></div>
+ <div class="acoes"><button id="bAtualizar" class="forte">Atualizar agora</button><button id="bResumo">Resumo da semana</button><button id="bAjustes">Ajustes</button></div>
+</div></header>
+<main class="dentro">
+ <div id="avisos" role="status"></div>
+ <div class="situacao" id="situacao" aria-live="polite"></div>
+ <div class="corpo">
+  <details class="filtros" id="filtros" open><summary>Filtros</summary>
+   <div class="grupo"><label for="fTipo">Tipo</label><select id="fTipo"><option value="meus">O que eu vendo</option><option value="compra">Todas as compras</option><option value="servico">Serviço</option><option value="obra">Obra e engenharia</option><option value="outro">Outros</option><option value="">Todos os tipos</option></select></div>
+   <div class="grupo"><label for="fCidade">Cidade</label><select id="fCidade"></select></div>
+   <div class="grupo"><label for="fPrazo">Prazo</label><select id="fPrazo"><option value="">Qualquer prazo</option><option value="ate7">Fecha em até 7 dias</option><option value="ate15">Fecha em até 15 dias</option><option value="mais7">Tenho mais de 7 dias</option><option value="mais15">Tenho mais de 15 dias</option></select></div>
+   <div class="grupo"><span class="rot">Valor em reais</span><div class="dupla"><label>De<input type="text" id="fMin" inputmode="decimal" autocomplete="off"></label><label>Até<input type="text" id="fMax" inputmode="decimal" autocomplete="off"></label></div><p class="dica" id="fLido" role="status" style="margin:4px 0"></p>
+    <label class="marca"><input type="checkbox" id="fSemValor" checked>Mostrar as sem valor informado</label></div>
+   <div class="grupo"><label for="fMarca">Minhas marcações</label><select id="fMarca"><option value="">Todas, menos “Não serve”</option><option value="nenhuma">Ainda não marquei</option><option value="interessa">Interessa</option><option value="visto">Já vi</option><option value="naoserve">Não serve</option></select></div>
+   <button id="bLimpar">Limpar filtros</button>
+  </details>
+  <section aria-label="Resultados">
+   <div class="topo"><h2 id="contagem"></h2><label>Ordem <select id="fOrdem"><option value="nota">Prioridade de leitura</option><option value="prazo">Fecha primeiro</option><option value="valor">Maior valor</option><option value="nova">Publicada por último</option></select></label></div>
+   <div id="desfaz" class="aviso" role="status" hidden></div>
+   <div id="lista"></div>
+   <div id="sairam"></div>
+  </section>
+ </div>
+ <footer>Este programa só ajuda a achar o que ler. Ele não analisa o edital e não dá parecer jurídico. Confira sempre valor, prazo e situação no edital oficial. A proposta não é enviada por aqui nem pelo PNCP: é no site indicado no edital, com cadastro feito antes. Pode haver licitação que não está aqui, porque cidades pequenas e empresas públicas podem publicar em outro lugar.</footer>
+</main>
+<dialog id="dResumo" aria-labelledby="tR"><h2 id="tR">Resumo da semana</h2><p>Copie e cole na conversa do WhatsApp. Nada é enviado sozinho.</p><textarea id="txtResumo" readonly aria-label="Texto do resumo" rows="12"></textarea><div class="botoes"><button id="bCopiar" class="forte">Copiar resumo</button><button data-fecha>Fechar</button></div></dialog>
+<dialog id="dAjustes" aria-labelledby="tA"><h2 id="tA">Ajustes</h2>
+ <h3>Onde buscar</h3><label class="marca"><input type="checkbox" id="aEstado">Estado do RJ inteiro (leva uns 5 minutos)</label>
+ <h3>Cidades da sua região</h3><p class="dica">Aparecem no filtro “Só a Região dos Lagos”. Se você desmarcar o estado inteiro, a busca fica só nelas.</p><div id="aCidades"></div>
+ <button id="bMaisCidade">Adicionar cidade do RJ</button> <select id="aNova" aria-label="Cidade para adicionar" hidden></select><p class="dica" id="aErro" role="status"></p>
+ <h3>Faixa de valor que interessa</h3><p class="dica">Opcional. Se preencher, o valor passa a contar na nota.</p><div class="dupla"><label>De R$<input type="text" id="aMin" inputmode="decimal" autocomplete="off" style="width:100%"></label><label>Até R$<input type="text" id="aMax" inputmode="decimal" autocomplete="off" style="width:100%"></label></div><p class="dica" id="aLido" role="status"></p>
+ <h3><label for="aProdutos">Produtos que você vende</label></h3><p class="dica">Uma palavra por linha. O asterisco pega as variações: “ferramenta*” acha ferramenta e ferramentas. Não precisa de acento.</p><textarea id="aProdutos"></textarea>
+ <h3><label for="aTalvez">Palavras que podem ter produto seu</label></h3><p class="dica">A licitação aparece com o aviso “Talvez seja seu”.</p><textarea id="aTalvez"></textarea>
+ <details style="margin-top:20px"><summary>Palavras de obra e engenharia</summary>
+ <h3><label for="aFortes">Palavras que indicam obra ou engenharia</label></h3><p class="dica">Uma por linha. O asterisco pega as variações: “paviment*” acha pavimentação e pavimentar. Não precisa de acento.</p><textarea id="aFortes"></textarea>
+ <h3><label for="aFracas">Palavras que deixam em dúvida</label></h3><p class="dica">A licitação aparece com o aviso “confira se é obra”.</p><textarea id="aFracas"></textarea>
+ <h3><label for="aIgnorar">Expressões para ignorar</label></h3><p class="dica">Exemplo: “mão de obra” não quer dizer obra.</p><textarea id="aIgnorar"></textarea></details>
+ <div class="botoes"><p id="aPadrao" role="status"></p><button id="bSalvar" class="forte">Salvar ajustes</button><button id="bPadrao">Voltar ao original</button><button data-fecha>Cancelar</button></div>
+</dialog>
+
+<script id="logica">
+"use strict";
+// ===== CONFIGURAÇÃO ORIGINAL (também muda na tela, em "Ajustes") =====
+const PADRAO = {
+  estado: true, // true = busca o estado do RJ inteiro; false = só as cidades abaixo
+  // É o atalho "Região dos Lagos" no filtro de cidade. Códigos conferidos na API oficial do IBGE em 23/12/2026.
+  cidades: [
+    {codigo:"3300209",nome:"Araruama"},{codigo:"3300233",nome:"Armação dos Búzios"},{codigo:"3300258",nome:"Arraial do Cabo"},
+    {codigo:"3300704",nome:"Cabo Frio"},{codigo:"3301876",nome:"Iguaba Grande"},{codigo:"3305208",nome:"São Pedro da Aldeia"},{codigo:"3305505",nome:"Saquarema"}],
+  // Produtos: limpeza, descartáveis, ferramentas e água. Só vale quando é compra de produto.
+  produtos: ["limpeza","higienizacao","higiene","saneante*","detergente*","desinfetante*","sabao","sabonete*","alcool","papel higienico","papel toalha","saco de lixo","sacos de lixo","saco plastico","sacos plasticos","agua sanitaria","vassoura*","rodo","rodos","balde*","esponja*","lixeira*","guardanapo*","descartave*","copo*","ferramenta*","alicate*","martelo*","chave de fenda","chaves de fenda","agua mineral","agua potavel","agua envasada","agua natural","agua sem gas","garrafao","garrafoes","galao","galoes"],
+  produtosTalvez: ["material de consumo","materiais de consumo","copa e cozinha","utensilio*","ferragens","ferragem","material de construcao","materiais de construcao","rocadeira*","saco","sacos","embalage*","material de acondicionamento","materiais de acondicionamento","abrasivo*","material de pintura","materiais de pintura","shampoo*","xampu*","fralda*","epi","epis","equipamento de protecao individual","equipamentos de protecao individual"],
+  fortes: ["obra","obras","engenharia","reforma*","construcao","construcoes","paviment*","repaviment*","drenagem","urbanizacao","recape*","contencao","calcamento","terraplenagem","terraplanagem","asfalt*","saneamento","esgotamento","edificac*","revitaliza*","manutencao predial","telhado*","projeto executivo","topograf*","sondagem","skatepark","pista de skate","iluminacao publica"],
+  fracas: ["instalac*","implantac*","cobertura","ampliac*","praca","pracas","quadra","quadras","arquitet*","sinalizacao viaria"],
+  ignorar: ["mao de obra","material de construcao","materiais de construcao","obra literaria","obras literarias","engenharia de software","engenharia clinica","reforma de pneus","reforma de moveis","reforma de mobiliario","reforma de estofados"],
+  valorMin: null, valorMax: null
+};
+const REGRAS = {espacoMs:1600, tempoLimiteMs:60000, tentativas:3, porPagina:50, validadeHoras:6, diasAFrente:3650};
+
+const semAcento = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9*]+/g," ").trim();
+const limpaObjeto = s => String(s||"").replace(/^\s*\[[^\]]{1,120}\]\s*-?\s*/,"").replace(/\s+/g," ").trim();
+function regra(p){ const n=semAcento(p); return n.replace(/\*/g,"") ? new RegExp("(?:^| )("+n.replace(/\*/g,"[a-z0-9]*")+")(?= |$)","g") : null; }
+const regras=new Map(); // guarda cada regra pronta: com o estado inteiro são quase mil textos
+function regraPronta(p){ if(!regras.has(p)) regras.set(p,regra(p)); const x=regras.get(p); if(x) x.lastIndex=0; return x; }
+function acha(texto,lista){ const r=[]; for(const p of lista){ const x=regraPronta(p), m=x&&x.exec(texto); if(m&&!r.includes(m[1])) r.push(m[1]); } return r; }
+// Nome de secretaria não diz o que está sendo contratado ("Secretaria de Obras" comprando papel).
+function tiraSecretaria(t){ return t.replace(/\bsecretarias? (?:(?:municipa(?:l|is)|estadua(?:l|is)) )?d[eao]s? (?:estado d[eao]s? )?(?:(?!(?:de|secretarias?|para|com|conforme|visando|no|na|nos|nas|em|do|da|dos|das|atraves|mediante|contratacao|execucao|aquisicao|fornecimento|material|materiais|produtos?|servicos?(?! (?:publicos|urbanos)))\b)[a-z0-9]+ ?){1,8}/g," | "); }
+
+// "Serviço de fornecimento de água" é venda de produto; "fornecimento de mão de obra" é serviço.
+function prepara(objeto){ return tiraSecretaria(semAcento(limpaObjeto(objeto)).replace(/\*/g," "))
+  .replace(/\b(?:prestacao d[eo]s? )?servicos? (?:(?:continuad|continu|parcelad)[oa]s? )?(?:de|para|no) (?:o )?fornecimento\b/g,"fornecimento").replace(/\bfornecimento (?:continuo )?(?:de )?mao de obra\b/g,"prestacao de mao de obra"); }
+
+function classifica(item,cfg){
+  const r=classificaTipo(item,cfg); let certos=[], talvez=[];
+  const p0=prepara(item.objeto), CLINICO=/\b(cirurgic|hospitalar|laborator|medic|odontolog|seringa|agulha|sonda|cateter|endotraque|esteril|hemostat|vacina)/, clinico=CLINICO.test(p0);
+  if(r.semVerbo){ // o órgão escreveu só o nome do item ("PAPEL HIGIÊNICO FOLHA DUPLA")
+    const l=/\bcredenciament/.test(p0)?[]:acha(p0,cfg.produtos); if(l.length){ if(/\b(contratac|selecao|chamamento|patrocinio)/.test(p0)||clinico) talvez=l; else { certos=l; r.tipo="compra"; } }
+    else if(!clinico&&!/\bcredenciament/.test(p0)) talvez=acha(p0,cfg.produtosTalvez);
+  }else if(r.servico){ // serviço que também entrega produto ("locação de bebedouro com fornecimento de água mineral")
+    const k=p0.search(/\bfornecimento\b/); if(k>=0) talvez=acha(p0.slice(k).split(" ").slice(0,8).join(" "),cfg.produtos).filter(p=>!/^(limpeza|higien|saneante|ferramenta)/.test(p));
+    const antes=p0.slice(0,Math.max(0,p0.search(SERVICO))); // "registro de preços de material de limpeza para manutenção das escolas"
+    if(!talvez.length&&!/\b(contratac|credenciament|empresa)/.test(antes)) talvez=acha(antes,cfg.produtos).filter(p=>!/^(limpeza|higien)/.test(p)||/\b(materia(l|is)|produtos?|artigos|itens) (de|para) (limpeza|higien)/.test(antes));
+  }
+  if(r.compra){
+    // Separa o produto ("aquisição de roçadeiras") da finalidade ("para limpeza de vias").
+    const t=p0, ini=Math.max(0,t.search(INICIO_COMPRA));
+    const fim=t.slice(ini).search(/ (para|destinad[oa]s?|visando|objetivando|a fim de|com vistas) /), produto=fim<0?t.slice(ini):t.slice(ini,ini+fim);
+    certos=acha(produto,cfg.produtos);
+    if(/\b(combustive|gasolina|diesel)/.test(t)) certos=certos.filter(p=>p!=="alcool");
+    if(certos.length&&(certos.every(p=>/^ferramenta/.test(p))&&/\b(software|licencas?|plataforma|sistema informatizado)\b/.test(t)||certos.every(p=>/^(limpeza|higien)/.test(p))&&/\bservicos? (de|em) (limpeza|higien)/.test(produto)||certos.every(p=>/^descartave/.test(p))&&/\brefeic/.test(produto))){ talvez=certos; certos=[]; }
+    else if(certos.length&&certos.every(p=>/^(descartave|saneante)/.test(p))&&clinico){ talvez=certos; certos=[]; } // descartável de hospital não é copo nem prato
+    else if(!certos.length) {
+      talvez=[...new Set([...acha(produto,cfg.produtosTalvez),...acha(t,cfg.produtos)])].filter(p=>p!=="alcool"||!/\b(combustive|gasolina|diesel)/.test(t));
+      if(CLINICO.test(produto)&&talvez.every(p=>/^(materia(l|is) de consumo|embalage)/.test(p))) talvez=[]; // sonda, agulha e tubo de hospital
+    }
+  }
+  return {...r,meu:certos.length+talvez.length>0,meuTalvez:talvez.length>0,achei:certos.length?certos:talvez};
+}
+const SERVICO=/\b(prestac|execuc|servico|agenciament|implantac|manutenc|reforma|obras?\b|construc|locac)/;
+const INICIO_COMPRA=/\b(aquis|aquicic|adquir|fornecimento|fornecer|compras?\b)/;
+function classificaTipo(item,cfg){
+  let t=prepara(item.objeto);
+  for(const p of cfg.ignorar){ const x=regraPronta(p); if(x) t=t.replace(x," | "); }
+  const fortes=acha(t,cfg.fortes), fracas=acha(t,cfg.fracas);
+  const compra=t.search(INICIO_COMPRA), serv=t.search(SERVICO);
+  const ehCompra=compra>=0&&(serv<0||compra<serv);
+  const base=item.modalidadeId===1||item.modalidadeId===13||/\b(permissao de uso|concessao de uso|alienacao)\b/.test(t)?"outro":ehCompra?"compra":"servico";
+  if(base==="outro") return {tipo:base,duvida:false,palavras:[]};
+  if(fortes.length&&!ehCompra) return {tipo:"obra",duvida:false,palavras:fortes,compra:ehCompra};
+  if(fortes.length&&/\b(instalac|execuc|montagem|obras?\b)/.test(t)) return {tipo:"obra",duvida:true,palavras:fortes,compra:ehCompra};
+  const so=ehCompra?fracas.filter(p=>p.startsWith("instalac")):fracas;
+  if(so.length) return {tipo:"obra",duvida:true,palavras:so,compra:ehCompra};
+  if(!ehCompra&&(item.modalidadeId===4||item.modalidadeId===5)) return {tipo:"obra",duvida:true,palavras:[],concorrencia:true};
+  return {tipo:base,duvida:false,palavras:[],compra:ehCompra,semVerbo:compra<0&&serv<0,servico:!ehCompra&&serv>=0};
+}
+// A API manda o horário de Brasília sem dizer o fuso.
+const instante = s => s ? Date.parse(String(s).slice(0,19)+"-03:00") : NaN;
+const diaBR = ms => Math.floor((ms-3*3600e3)/864e5);
+const diasAte = (s,agora) => { const t=instante(s); return isNaN(t)?null:diaBR(t)-diaBR(agora); };
+const cancelada = i => i.situacaoId===2||i.situacaoId===3; // revogada ou anulada
+const aberta = (i,agora) => { if(cancelada(i)) return false; const t=instante(i.encerramento); return isNaN(t)||t>agora; };
+const temValor = i => Number(i.valor)>1; // 0,00 e 0,01 são usados quando o órgão não divulga o valor
+const valorUnitario = i => temValor(i)&&i.valor<100; // credenciamento costuma publicar o preço de uma unidade
+// "100.000", "R$ 100.000,00" e "100 mil" viram 100000. Vazio = null; o que não der para entender = NaN.
+function numero(s){ let t=String(s??"").toLowerCase().replace(/r\$|\s/g,""); if(!t) return null; let x=1;
+  t=t.replace(/(mil|milh[aã]o|milh[oõ]es|mi)$/,m=>{ x=m==="mil"?1e3:1e6; return ""; });
+  t=t.includes(",")?t.replace(/\./g,"").replace(",","."):t.replace(/\.(?=\d{3}(\D|$))/g,""); return /^\d+(\.\d+)?$/.test(t)?Number(t)*x:NaN; }
+function daNota(item,c,cfg,agora){
+  const faixa=cfg.valorMin!=null||cfg.valorMax!=null, maxT=faixa?50:60, maxP=faixa?30:40, m=[];
+  m.push([!c.meu?0:c.meuTalvez?maxT/2:maxT,maxT,!c.meu?"o texto não fala dos produtos que você vende":c.meuTalvez?"pode ter produto seu (achei: "+c.achei.join(", ")+")":"é compra de produto que você vende (achei: "+c.achei.slice(0,5).join(", ")+")"]);
+  const d=diasAte(item.encerramento,agora);
+  const parada=item.situacaoId===4, f=d==null||parada?0:d>=15?1:d>=8?.7:d>=3?.35:0;
+  m.push([Math.round(maxP*f),maxP,parada?"licitação suspensa: a data pode mudar":d==null?"prazo não informado":d>=15?"15 dias ou mais para se preparar":d>=8?"de 8 a 14 dias para se preparar":d>=3?"só de 3 a 7 dias para se preparar":"menos de 3 dias para se preparar"]);
+  if(faixa){ const v=Number(item.valor), dentro=temValor(item)&&v>=(cfg.valorMin??0)&&v<=(cfg.valorMax??Infinity);
+    m.push([dentro?20:0,20,!temValor(item)?"valor não informado":dentro?"valor dentro da sua faixa":"valor fora da sua faixa"]); }
+  return {total:m.reduce((s,x)=>s+x[0],0),motivos:m};
+}
+function enxuga(d){ const o=d.orgaoEntidade||{},u=d.unidadeOrgao||{};
+  return {id:d.numeroControlePNCP,cidade:u.municipioNome||"Cidade não informada",ibge:String(u.codigoIbge||""),cnpj:o.cnpj,ano:d.anoCompra,seq:d.sequencialCompra,orgao:o.razaoSocial||"",unidade:u.nomeUnidade||"",objeto:d.objetoCompra||"",valor:d.valorTotalEstimado,encerramento:d.dataEncerramentoProposta,publicacao:d.dataPublicacaoPncp,modalidadeId:d.modalidadeId,modalidade:d.modalidadeNome||"",situacaoId:d.situacaoCompraId,situacao:d.situacaoCompraNome||"",srp:d.srp===true,origem:d.linkSistemaOrigem||""}; }
+// Site que o órgão indicou no PNCP. Só vira link se for um endereço de verdade.
+function siteOrigem(i){ try{ const u=new URL(String(i.origem).trim()); if(!/^https?:$/.test(u.protocol)||!u.hostname.includes(".")) return null; return {url:u.href,nome:/(^|\.)(serpro|comprasnet|compras)\.gov\.br$|^www\.gov\.br$/.test(u.hostname)?"Compras.gov.br":u.hostname.replace(/^www\./,"")}; }catch{ return null; } }
+const linkOficial = i => `https://pncp.gov.br/app/editais/${i.cnpj}/${i.ano}/${i.seq}`;
+
+// ===== BUSCA NO PNCP: uma consulta por vez, com pausa entre elas =====
+function criaBusca({fetch,dormir,agora}){
+  let ultima=-Infinity;
+  async function pede(url){
+    let erro;
+    for(let k=0;k<REGRAS.tentativas;k++){
+      const falta=ultima+REGRAS.espacoMs-agora(); if(falta>0) await dormir(falta);
+      const c=new AbortController(), alarme=setTimeout(()=>c.abort(),REGRAS.tempoLimiteMs);
+      let espera=10000*(k+1);
+      try{
+        const r=await fetch(url,{headers:{accept:"application/json"},signal:c.signal,credentials:"omit",cache:"no-store"});
+        if(r.status===204) return null;
+        if(r.status===200){ try{ return await r.json(); }catch(e){ if(e.name==="AbortError") throw e; erro=new Error("o portal mandou uma resposta que não deu para ler"); throw erro; } }
+        erro=new Error(r.status===429?"o portal pediu para esperar (muitas consultas)":"o portal respondeu com erro "+r.status);
+        if(r.status===429) espera=Math.min(120,Number(r.headers.get("retry-after"))||15*(k+1))*1000;
+        else if(r.status<500) throw Object.assign(erro,{definitivo:true});
+      }catch(e){ if(e.definitivo) throw e; if(e!==erro) erro=new Error(e.name==="AbortError"?"o portal demorou demais":"sem resposta do portal ou da internet"); }
+      finally{ clearTimeout(alarme); ultima=agora(); }
+      if(k<REGRAS.tentativas-1) await dormir(espera);
+    }
+    throw erro;
+  }
+  // codigo "RJ" = estado inteiro. aoLer recebe o que já foi lido, página por página.
+  return async function lugar(codigo,aoLer=()=>{},inicio=null){ // inicio = de onde uma busca interrompida parou
+    const fim=new Date(agora()-3*3600e3+REGRAS.diasAFrente*864e5).toISOString().slice(0,10).replace(/-/g,"");
+    const itens=new Map(); let pagina=1,total=null,paginas=1,mudou=false,volta=1,sumiu=false;
+    if(inicio){ for(const i of inicio.itens) itens.set(i.id,i); pagina=inicio.pagina; total=inicio.total; }
+    const junta=j=>{ for(const d of j.data) if(d.numeroControlePNCP) itens.set(d.numeroControlePNCP,enxuga(d)); };
+    const pega=async pagina=>{ const j=await pede("https://pncp.gov.br/api/consulta/v1/contratacoes/proposta?"+new URLSearchParams({dataFinal:fim,uf:"RJ",...(codigo==="RJ"?{}:{codigoMunicipioIbge:codigo}),pagina,tamanhoPagina:REGRAS.porPagina}));
+      if(j&&(!Array.isArray(j.data)||typeof j.totalRegistros!=="number"||typeof j.totalPaginas!=="number")) throw new Error("o portal mandou uma resposta diferente do esperado"); return j; };
+    do{
+      const j=await pega(pagina);
+      if(j===null){ if(pagina===1&&volta===1) return []; const a=pagina>1&&await pega(pagina-1); if(a){ junta(a); total=a.totalRegistros; } else sumiu=true; break; } // a última página deixou de existir enquanto eu lia
+      junta(j);
+      // A lista andou enquanto eu lia: quem estava no começo desta página pode ter ido para a anterior.
+      if(total!==null&&j.totalRegistros!==total){ mudou=true; if(pagina>1){ const a=await pega(pagina-1); if(a) junta(a); } }
+      total=j.totalRegistros; paginas=j.totalPaginas; aoLer([...itens.values()],pagina,paginas,total); pagina++;
+      if(pagina>paginas&&itens.size<total&&mudou&&volta===1){ volta=2; pagina=1; } // entrou licitação nova no meio: lê mais uma vez
+    }while(pagina<=paginas);
+    // Continuou de onde parou: o portal tira na hora as que fecham, então as abertas têm de bater com o total. Se não baterem, lê tudo de novo.
+    if(inicio&&(sumiu||[...itens.values()].filter(i=>!(instante(i.encerramento)<=agora())).length!==total)) return lugar(codigo,aoLer);
+    if(itens.size<total) throw new Error("a lista veio incompleta ("+itens.size+" de "+total+")");
+    return [...itens.values()];
+  };
+}
+</script>
+
+<script id="tela">
+"use strict";
+const $=id=>document.getElementById(id), PRE="radar-licitacao:";
+let memoria={}, semGravar=false;
+function le(k,v){ if(memoria[k]!==undefined) return memoria[k]; try{ const x=JSON.parse(localStorage.getItem(PRE+k)); return x&&typeof x==="object"&&!Array.isArray(x)?x:v; }catch{ return v; } }
+function grava(k,v){ memoria[k]=v; try{ localStorage.setItem(PRE+k,JSON.stringify(v)); delete memoria[k]; semGravar=Object.keys(memoria).length>0; }catch{ semGravar=true; } }
+const el=(tag,txt,cls)=>{ const e=document.createElement(tag); if(txt!=null)e.textContent=txt; if(cls)e.className=cls; return e; };
+const cfg=()=>{ const a=le("ajustes",{}), c={...PADRAO,...a}; for(const k in PADRAO) if(Array.isArray(PADRAO[k])&&!Array.isArray(c[k])) c[k]=PADRAO[k]; return c; };
+const regiao=()=>cfg().cidades.filter(c=>!c.desligada);
+const ativas=()=>cfg().estado?[{codigo:"RJ",nome:"Estado do RJ"}]:regiao(); // o que é consultado no portal
+const brl=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dataTxt=s=>{ const m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(s||""); return m?`${m[3]}/${m[2]}/${m[1]} às ${m[4]}:${m[5]}`:"não informado"; };
+const quando=ms=>new Date(ms).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(",", " às");
+const hoje=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+const NOMES={interessa:"Interessa",naoserve:"Não serve",visto:"Já vi"};
+const buscaCidade=criaBusca({fetch:(...a)=>fetch(...a),dormir:ms=>new Promise(r=>setTimeout(r,ms)),agora:()=>Date.now()});
+const ABA=(()=>{ const n=Math.random().toString(36).slice(2); try{ return sessionStorage[PRE+"aba"]??=n; }catch{ return n; } })(); // continua a mesma quando o celular descarta a página e abre de novo
+// No celular a tela apaga e a busca para. Enquanto busca, pede para a tela ficar acesa.
+let tela=null, dormiu=false;
+async function acende(){ if(tela||document.hidden) return; try{ tela=await navigator.wakeLock.request("screen"); tela.addEventListener("release",()=>tela=null); if(!buscando) apaga(); }catch{ tela=null; } }
+function apaga(){ try{ tela?.release(); }catch{} tela=null; }
+let buscando=null, esperaAba=0; const abertos={texto:new Set(),nota:new Set()}; // o que ele abriu continua aberto quando a lista se redesenha
+const alterna=(c,id,on)=>on?c.add(id):c.delete(id);
+
+function uso(campo){ const u=le("uso",{}); const d=u[hoje()]??={aberturas:0,links:0}; d[campo]++; grava("uso",u); }
+const guardado=()=>le("dados",{});
+function gravaCidade(cod,muda){ const d=guardado(); d[cod]={...d[cod],...muda}; grava("dados",d); }
+
+async function atualizar(manual){
+  if(buscando) return;
+  const trava=le("trava",null);
+  if(trava&&trava.aba!==ABA&&Math.abs(Date.now()-trava.t)<150000){ // outra aba consultando: espera e tenta de novo sozinho
+    if(manual) alert("O programa já está atualizando em outra aba. Se não houver outra aberta, ele recomeça sozinho em até 3 minutos.");
+    clearTimeout(esperaAba); esperaAba=setTimeout(()=>{ esperaAba=0; atualizar(false); desenhaSituacao(); },trava.t+151000-Date.now()+Math.random()*2000); desenha(); return; }
+  clearTimeout(esperaAba); esperaAba=0;
+  const validade=manual?10*60e3:REGRAS.validadeHoras*3600e3, d=guardado();
+  const fila=ativas().filter(c=>!d[c.codigo]?.ok||d[c.codigo].erro||Math.abs(Date.now()-d[c.codigo].ok)>validade);
+  if(!fila.length){ if(manual) alert("Já está atualizado: a última consulta foi há menos de 10 minutos."); return; }
+  $("bAtualizar").disabled=true;
+  const pulso=setInterval(()=>grava("trava",{aba:ABA,t:Date.now()}),20000); grava("trava",{aba:ABA,t:Date.now()}); dormiu=false; acende();
+  let seguidas=0;
+  try{
+    for(const [n,c] of fila.entries()){
+      const estado=c.codigo==="RJ", primeira=!d[c.codigo]?.ok;
+      buscando=estado?"Consultando o estado do RJ. Leva uns 5 minutos. Pode ir usando, mas deixe esta página aberta.":`Consultando ${c.nome} (${n+1} de ${fila.length}). O portal costuma levar uns 20 segundos por cidade.`; desenha();
+      if(seguidas>=3){ gravaCidade(c.codigo,{erro:"não tentei, porque o portal falhou em 3 cidades seguidas",tentou:Date.now()}); continue; }
+      const g=le("meio",{}), inicio=g.codigo===c.codigo&&Math.abs(Date.now()-g.t)<2*3600e3&&Array.isArray(g.itens)&&g.itens.every(i=>i?.id)&&g.pagina>=1&&g.total>=0?g:null; // continua de onde parou
+      try{ const itens=await buscaCidade(c.codigo,(lidos,pag,de,total)=>{
+          if(de===1) return;
+          grava("meio",{codigo:c.codigo,itens:lidos,pagina:pag,total,t:Date.now()});
+          buscando=`Consultando ${c.nome}: parte ${pag} de ${de}. Leva uns 5 minutos no total. Pode ir usando, mas deixe esta página aberta.`;
+          if(primeira){ if(lidos.length>=(guardado()[c.codigo]?.itens?.length||0)) gravaCidade(c.codigo,{itens:lidos,parte:`${pag} de ${de}`}); desenha(); } else desenhaSituacao(); // se já há lista completa, só troca quando a nova terminar
+        },inicio);
+        grava("meio",{}); gravaCidade(c.codigo,{itens,ok:Date.now(),tentou:Date.now(),erro:null,parte:null}); seguidas=0; }
+      catch(e){ gravaCidade(c.codigo,{erro:e.message,tentou:Date.now()}); seguidas++; }
+      desenha();
+    }
+  }finally{ clearInterval(pulso); apaga(); grava("trava",null); buscando=null; $("bAtualizar").disabled=false; desenha(); }
+  const g=guardado(); if(ativas().some(c=>!g[c.codigo]?.ok&&!g[c.codigo]?.erro)) atualizar(false); // ele mudou as cidades durante a busca
+}
+
+const prontas=new Map(); let prontasDe=""; // classificar tudo a cada tecla deixaria a tela lenta
+function classe(i,c,chave){ if(chave!==prontasDe){ prontas.clear(); prontasDe=chave; } let k=prontas.get(i.id); if(!k||k.objeto!==i.objeto||k.mod!==i.modalidadeId){ k={objeto:i.objeto,mod:i.modalidadeId,c:classifica(i,c)}; prontas.set(i.id,k); } return k.c; }
+function todas(){
+  const d=guardado(), c=cfg(), agora=Date.now(), marcas=le("marcas",{}), chave=JSON.stringify(c);
+  return ativas().flatMap(ci=>(d[ci.codigo]?.itens||[]).filter(i=>aberta(i,agora)).map(i=>{ const k=classe(i,c,chave); return {...i,c:k,nota:daNota(i,k,c,agora),dias:diasAte(i.encerramento,agora),marca:marcas[i.id]?.m||""}; }));
+}
+function filtra(l){
+  const t=$("fTipo").value,ci=$("fCidade").value,p=$("fPrazo").value,min=numero($("fMin").value)||0,max=numero($("fMax").value)??NaN,m=$("fMarca").value, perto=regiao().map(c=>c.codigo);
+  return l.filter(i=>(!t||(t==="meus"?i.c.meu:i.c.tipo===t))&&(!ci||(ci==="regiao"?perto.includes(i.ibge):i.ibge===ci))
+    &&(!p||(i.dias!=null&&(p==="ate7"?i.dias<=7:p==="ate15"?i.dias<=15:p==="mais7"?i.dias>7:i.dias>15)))
+    &&(temValor(i)?i.valor>=min&&(isNaN(max)||i.valor<=max):$("fSemValor").checked)
+    &&(m===""?i.marca!=="naoserve":m==="nenhuma"?!i.marca:i.marca===m));
+}
+const prazoOrd=i=>{ const t=instante(i.encerramento); return isNaN(t)?Infinity:t; };
+const ORDENS={nota:(a,b)=>b.nota.total-a.nota.total||prazoOrd(a)-prazoOrd(b),prazo:(a,b)=>prazoOrd(a)-prazoOrd(b),valor:(a,b)=>(temValor(b)?b.valor:-1)-(temValor(a)?a.valor:-1),nova:(a,b)=>String(b.publicacao).localeCompare(String(a.publicacao))};
+
+function desenhaSituacao(){
+  const d=guardado(), av=$("avisos"), s=$("situacao"); av.replaceChildren(); s.replaceChildren();
+  if(semGravar){ const a=el("div",null,"aviso"); a.append(el("p","Este navegador não está deixando guardar as marcações. Abra no Chrome, no Edge ou no Safari, em janela normal (não anônima).")); av.append(a); }
+  const ruins=ativas().filter(c=>d[c.codigo]?.erro);
+  if(ruins.length){ const a=el("div",null,"aviso"); a.append(el("p",buscando?"Uma consulta falhou:":"Não consegui consultar tudo. Clique em “Atualizar agora” para tentar de novo."));
+    for(const c of ruins){ const x=d[c.codigo], p=el("p"); p.append(el("b",c.nome+": "),`${x.erro}. `+(x.ok?`Última vez que deu certo: ${quando(x.ok)}. A lista é dessa data. Confira se a internet está funcionando.`:x.itens?.length?`Só li a parte ${x.parte}, então faltam licitações na lista.`:"Ainda não deu certo nenhuma vez, então não dá para saber se há licitação aberta.")); a.append(p); } av.append(a); }
+  const metade=ativas().filter(c=>d[c.codigo]?.parte&&!d[c.codigo].ok&&!d[c.codigo].erro);
+  if(metade.length&&!buscando){ const a=el("div",null,"aviso"); a.append(el("p",`Lista incompleta: só li a parte ${d[metade[0].codigo].parte}, então faltam licitações. `+(esperaAba?"A consulta continua em outra aba ou recomeça sozinha em até 3 minutos.":"Clique em “Atualizar agora”."))); av.append(a); }
+  else if(esperaAba&&!buscando) s.append(el("p","Outra aba está consultando o portal. A lista muda aqui quando ela terminar."));
+  if(buscando){ const e=el("div",null,"espera"), m=/parte (\d+) de (\d+)/.exec(buscando), g=el("progress"); if(m){ g.max=+m[2]; g.value=+m[1]; } g.setAttribute("aria-label","Andamento da busca");
+    e.append(el("b",m?`Buscando no portal: ${m[1]} de ${m[2]}`:"Buscando no portal…"),el("div",cfg().estado?"Leva uns 5 minutos. Pode ir usando a lista, mas não feche esta página. Se parar no meio, ela continua de onde parou.":buscando),g); s.append(e); }
+  const boas=ativas().filter(c=>d[c.codigo]?.ok&&!d[c.codigo].erro);
+  if(boas.length){ const q=quando(Math.min(...boas.map(c=>d[c.codigo].ok))); s.append(el("p",cfg().estado?`Estado do RJ consultado em ${q}.`:`${boas.length} de ${ativas().length} ${ativas().length===1?"cidade consultada":"cidades consultadas"}. Consulta mais antiga: ${q}.`),el("p","O que os órgãos publicaram nas últimas horas pode aparecer só amanhã, porque o portal demora a liberar."));
+    const zero=boas.filter(c=>!d[c.codigo].itens.some(i=>aberta(i,Date.now()))); if(zero.length) s.append(el("p","Sem nada aberto no PNCP: "+zero.map(c=>c.nome).join(", ")+".")); }
+}
+function cartao(i){
+  const a=el("article",null,"item"+(i.marca==="naoserve"?" recusada":""));
+  const p=el("div",null,"prazo"+(i.dias==null?"":i.dias<3?" urgente":i.dias<8?" curto":""));
+  if(i.situacaoId===4) p.append(el("strong","Suspensa"),el("br"),"a data pode mudar"); else if(i.dias==null) p.append("Prazo não informado"); else if(i.dias<=0) p.append(el("b","Hoje"),"fecha às "+i.encerramento.slice(11,16)); else p.append(el("b",i.dias),i.dias===1?"dia restante":"dias restantes");
+  const m=el("div",null,"miolo"), l=el("div",null,"linha1");
+  const prod=grafia(i.objeto,i.c.achei).slice(0,3).join(", "); if(prod) l.append(el("span",(i.c.meuTalvez?"Talvez seja seu: ":"")+(i.c.meuTalvez?prod:prod[0].toUpperCase()+prod.slice(1)),"produto"+(i.c.meuTalvez?" talvez":""))); else l.append(el("span",i.cidade,"cidade"));
+  l.append(temValor(i)?el("span","Estimado: "+brl(i.valor),"valor"):el("span","Valor não informado","valor sem")); m.append(l); const dl=el("p",null,"dados"); if(prod) dl.append(el("b",i.cidade)," · "); dl.append(`Fecha em ${dataTxt(i.encerramento)}`); m.append(dl);
+  const txt=limpaObjeto(i.objeto)||"Objeto não informado", o=el("p",txt,"objeto"); m.append(o);
+  if(txt.length>90){ const b=el("button",null,"mais"), poe=on=>{ o.classList.toggle("curto",!on); b.textContent=on?"Mostrar menos":"Ler tudo"; b.setAttribute("aria-expanded",String(on)); alterna(abertos.texto,i.id,on); }; poe(abertos.texto.has(i.id)); b.onclick=()=>poe(!abertos.texto.has(i.id)); m.append(b); }
+  const uni=i.unidade&&semAcento(i.unidade).replace(/ rj$/,"")!==semAcento(i.orgao)?i.unidade:""; m.append(el("p",[uni&&/^municipio\b/.test(semAcento(i.orgao))?"":i.orgao,uni,i.modalidade].filter(Boolean).join(" · "),"dados"));
+  
+  if(i.c.duvida) m.append(el("span","Confira se é mesmo obra ou engenharia","selo"));
+  if(i.situacaoId!==1) m.append(" ",el("span",i.situacaoId===4?"Suspensa: parada por enquanto. A data pode mudar":"Situação no portal: "+(i.situacao||"não informada"),"selo"));
+  if(i.srp) m.append(" ",el("span","Registro de preços: o órgão pode comprar menos ou não comprar nada","selo"));
+  if(i.modalidadeId===8) m.append(" ",el("span","Dispensa: compra mais rápida. Pode ter lances no mesmo dia em que fecha","selo"));
+  if(valorUnitario(i)) m.append(" ",el("span","Valor baixo: pode ser o preço de uma unidade","selo"));
+  const n=el("details",null,"nota"); n.open=abertos.nota.has(i.id); n.ontoggle=()=>alterna(abertos.nota,i.id,n.open); n.append(el("summary",`Prioridade ${i.nota.total} de 100`)); const u=el("ul"); for(const [v,x,t] of i.nota.motivos) u.append(el("li",`${v} de ${x} pontos: ${t}`)); n.append(u,el("p","A nota só ajuda a escolher o que ler primeiro. Não é chance de ganhar, nem quer dizer que sua empresa pode participar: isso depende dos documentos pedidos no edital."),el("p","Os dias são corridos e valem para a proposta. Para tirar dúvida ou contestar o edital, o prazo acaba antes: em regra, 3 dias úteis antes da abertura."));
+  const so=siteOrigem(i); if(so){ const p2=el("p","Site indicado pelo órgão: ","dados"), a2=el("a",so.nome); a2.href=so.url; a2.target="_blank"; a2.rel="noopener noreferrer"; p2.append(a2); m.append(p2); }
+  const f=el("div",null,"pe"), k=el("a","Abrir no portal oficial","oficial"); k.href=linkOficial(i); k.target="_blank"; k.rel="noopener"; k.onclick=()=>uso("links"); f.append(k,el("span","Marque uma:","dica"));
+  for(const [cod,nome] of Object.entries(NOMES)){ const b=el("button",nome); b.dataset.id=i.id; b.dataset.m=cod; b.setAttribute("aria-pressed",String(i.marca===cod)); b.onclick=()=>{ if(Math.abs(Date.now()-ultimaMarca)<700&&(!ultimoId||ultimoId===i.id)) return; ultimaMarca=Date.now(); marca(i,cod); ultimoId=[...document.querySelectorAll("#lista button[data-id]")].some(x=>x.dataset.id===i.id)?i.id:""; }; f.append(b); }
+  f.append(n);
+  m.append(f); a.append(p,m); return a;
+}
+let ultimaMarca=0, ultimoId=""; // clique duplo não marca duas vezes. Se o cartão saiu da lista, trava todos, porque outro ocupou o lugar dele
+function marca(i,cod){ const x=le("marcas",{}), antes=x[i.id]; if(x[i.id]?.m===cod) delete x[i.id]; else x[i.id]={m:cod,em:Date.now(),objeto:limpaObjeto(i.objeto).replace(/^(.{1,140})\s.*$/,(a,b)=>a.length>140?b+"…":a),cidade:i.cidade,link:linkOficial(i),fim:i.encerramento}; grava("marcas",x);
+  const z=$("desfaz"), some=x[i.id]?.m==="naoserve"&&$("fMarca").value!=="naoserve"; z.hidden=!some; z.replaceChildren();
+  if(some){ const b=el("button","Desfazer"); b.onclick=()=>{ ultimaMarca=Date.now(); ultimoId=""; const y=le("marcas",{}); if(antes) y[i.id]=antes; else delete y[i.id]; grava("marcas",y); z.hidden=true; desenha(); }; z.append(el("p",`Marcada “Não serve” e tirada da lista (${i.cidade}).`),b); desenha(); b.focus({preventScroll:true}); return; }
+  desenha(); [...document.querySelectorAll("#lista button[data-id]")].find(b=>b.dataset.id===i.id&&b.dataset.m===cod)?.focus(); }
+// Marcadas com "Interessa" que não estão mais na lista: ficam guardadas aqui, para ele não achar que sumiram.
+function desenhaSairam(t){
+  const S=$("sairam"); S.replaceChildren(); if($("fMarca").value!=="interessa") return 0;
+  const tem=new Set(t.map(i=>i.id)), l=Object.entries(le("marcas",{})).filter(([id,x])=>x.m==="interessa"&&!tem.has(id)).sort((a,b)=>b[1].em-a[1].em); if(!l.length) return 0;
+  S.append(el("h2","Marcadas que saíram da lista"));
+  for(const [id,x] of l){ const a=el("article",null,"item"), m=el("div",null,"miolo"), f=el("div",null,"pe"), k=el("a","Abrir no portal oficial","oficial"), b=el("button","Tirar a marcação"), fim=instante(x.fim);
+    k.href=x.link; k.target="_blank"; k.rel="noopener"; b.onclick=()=>{ const y=le("marcas",{}); delete y[id]; grava("marcas",y); desenha(); };
+    m.append(el("div",x.cidade,"cidade"),el("p",x.objeto,"objeto"),el("p",fim<=Date.now()?`O prazo fechou em ${dataTxt(x.fim)}`:"Pode ter sido cancelada ou estar fora da busca atual. Confira no portal.","dados")); f.append(k,b); m.append(f); a.append(m); S.append(a); }
+  return l.length;
+}
+let cidadesNaTela="";
+function desenhaCidades(t){ // só mostra cidade que tem licitação aberta, mais as da região dele
+  const m=new Map(regiao().map(c=>[c.codigo,c.nome])); if(cfg().estado) for(const i of t) if(i.ibge) m.set(i.ibge,i.cidade);
+  const l=[...m].sort((a,b)=>a[1].localeCompare(b[1],"pt-BR")), chave=JSON.stringify([cfg().estado,l]); if(chave===cidadesNaTela) return; cidadesNaTela=chave;
+  const s=$("fCidade"), v=s.value; s.replaceChildren(new Option(cfg().estado?"Estado inteiro":"Todas as cidades",""),...(cfg().estado?[new Option("Só a Região dos Lagos","regiao")]:[]),...l.map(([c,n])=>new Option(n,c))); s.value=v; if(s.selectedIndex<0) s.value=""; }
+// "papel higienico" -> "papel higiênico", com a grafia do próprio texto
+const grafia=(objeto,achei)=>{ const w=limpaObjeto(objeto).match(/[\p{L}\p{N}]+/gu)||[], n=w.map(semAcento); return achei.map(a=>{ const p=a.split(" "), k=n.findIndex((_,j)=>p.every((x,q)=>n[j+q]===x)); return k<0?a:w.slice(k,k+p.length).join(" ").toLowerCase(); }); };
+const LOTE=60; let mostrar=LOTE;
+function desenha(){
+  desenhaSituacao(); const t=todas(); desenhaCidades(t); const l=filtra(t).sort(ORDENS[$("fOrdem").value]), L=$("lista"), sairam=desenhaSairam(t);
+  const lido=(a,b)=>[["de",a],["até",b]].map(([p,id])=>{ const v=numero($(id).value); return v===null?"":isNaN(v)?`não entendi o valor “${p}”, então ele não está valendo`:`${p} ${brl(v)}`; }).filter(Boolean).join(", "); $("fLido").textContent=numero($("fMin").value)>numero($("fMax").value)&&$("fMax").value.trim()?"O “De” está maior que o “Até”. Troque os valores.":lido("fMin","fMax")&&"Mostrando "+lido("fMin","fMax");
+  $("contagem").textContent=t.length?buscando&&ativas().some(c=>!guardado()[c.codigo]?.ok)?`${l.length} até agora. A busca ainda não acabou.`:`${l.length} ${l.length===1?"licitação":"licitações"} na lista`:"";
+  const idDe=e=>e.querySelector("[data-id]")?.dataset.id, ancora=scrollY>0&&[...L.children].find(e=>e.getBoundingClientRect().bottom>60), aId=ancora&&idDe(ancora), aTopo=ancora&&ancora.getBoundingClientRect().top;
+  L.replaceChildren(...l.slice(0,mostrar).map(cartao));
+  if(aId){ const e=[...L.children].find(e=>idDe(e)===aId); if(e) scrollBy(0,e.getBoundingClientRect().top-aTopo); }
+  const corta=[...L.querySelectorAll(".objeto.curto")].filter(o=>o.scrollHeight<=o.clientHeight+1); for(const o of corta) if(o.nextElementSibling?.className==="mais") o.nextElementSibling.hidden=true;
+  if(l.length>mostrar){ const b=el("button",`Mostrar mais (faltam ${l.length-mostrar})`); b.onclick=()=>{ const n=mostrar; mostrar+=LOTE; desenha(); L.children[n]?.querySelector("a")?.focus(); }; L.append(b); }
+  if(!l.length&&!sairam){ const d=guardado(), v=el("div",null,"vazio"), ci=$("fCidade").value, alvo=ativas().filter(c=>c.codigo==="RJ"||!ci||c.codigo===ci), falta=alvo.filter(c=>!d[c.codigo]?.ok||d[c.codigo].erro);
+    v.append(el("p",buscando&&falta.length?t.length?`Já li ${t.length} licitações e ainda não apareceu nenhuma com esses filtros. É normal no começo. Espere a busca terminar.`:"Buscando no portal. A lista vai aparecendo aqui conforme ele responde.":falta.length&&esperaAba?"A busca começa sozinha em até 3 minutos. Pode deixar esta página aberta.":falta.length?`Não dá para dizer que não há licitação: falta consultar ${falta.map(c=>c.nome).join(", ")}. Clique em “Atualizar agora”.`:t.length?"Nenhuma licitação passa nesses filtros. Tente “Todos os tipos” ou limpe os filtros.":"A consulta deu certo e não há licitação com prazo aberto no PNCP.")); L.append(v); }
+}
+function textoResumo(){
+  const ini=Date.now()-7*864e5, dIni=new Date(ini-3*3600e3+864e5).toISOString().slice(0,10), u=Object.entries(le("uso",{})).filter(([d])=>d>=dIni).sort(), m=Object.values(le("marcas",{})).filter(x=>x.em>=ini), q=k=>m.filter(x=>x.m===k);
+  const s=["Radar de Licitações: últimos 7 dias",`Dias em que abri: ${u.length}${u.length?" ("+u.map(([d])=>d.slice(8)+"/"+d.slice(5,7)).join(", ")+")":""}`,`Vezes que abri: ${u.reduce((a,[,x])=>a+x.aberturas,0)}`,`Links oficiais que abri: ${u.reduce((a,[,x])=>a+x.links,0)}`,`Interessa: ${q("interessa").length} | Não serve: ${q("naoserve").length} | Já vi: ${q("visto").length}`];
+  if(q("interessa").length) s.push("","As que interessam:",...q("interessa").map(x=>`- ${x.cidade}: ${x.objeto}\n  ${x.link}`)); return s.join("\n");
+}
+// ----- ajustes -----
+let rascunho;
+function lidoAjuste(){ $("aLido").textContent=[["De","aMin"],["Até","aMax"]].map(([p,id])=>{ const v=numero($(id).value); return v===null?"":isNaN(v)?`${p}: não entendi esse valor`:`${p} ${brl(v)}`; }).filter(Boolean).join(". "); }
+$("aMin").oninput=$("aMax").oninput=lidoAjuste;
+function listaCidades(){ $("aCidades").replaceChildren(...rascunho.map(c=>{ const l=el("label",null,"marca"),i=el("input"); i.type="checkbox"; i.checked=!c.desligada; i.onchange=()=>c.desligada=!i.checked; l.append(i,c.nome); return l; })); }
+function abreAjustes(c){ $("aEstado").checked=c.estado; rascunho=c.cidades.map(x=>({...x})); listaCidades(); for(const [id,v] of [["aMin",c.valorMin],["aMax",c.valorMax]]) $(id).value=v==null?"":v.toLocaleString("pt-BR"); lidoAjuste(); for(const [id,k] of [["aProdutos","produtos"],["aTalvez","produtosTalvez"],["aFortes","fortes"],["aFracas","fracas"],["aIgnorar","ignorar"]]) $(id).value=c[k].join("\n"); $("aNova").hidden=true; $("aErro").textContent=$("aPadrao").textContent=""; if(!$("dAjustes").open) $("dAjustes").showModal(); }
+$("bAjustes").onclick=()=>abreAjustes(cfg());
+$("bPadrao").onclick=()=>{ abreAjustes(PADRAO); $("aPadrao").textContent="Voltei tudo ao original. Só vale depois de clicar em “Salvar ajustes”."; };
+$("bMaisCidade").onclick=async()=>{ $("aErro").textContent="Buscando a lista de cidades no IBGE…"; try{ const r=await fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados/33/municipios"); if(!r.ok) throw 0; const j=await r.json(), s=$("aNova"); s.replaceChildren(new Option("Escolha a cidade",""),...j.filter(m=>!rascunho.some(c=>c.codigo===String(m.id))).map(m=>new Option(m.nome,m.id))); s.hidden=false; $("aErro").textContent=""; s.focus(); }catch{ $("aErro").textContent="Não consegui buscar a lista do IBGE agora. Tente de novo mais tarde."; } };
+$("aNova").onchange=e=>{ const o=e.target.selectedOptions[0]; if(!o.value) return; rascunho.push({codigo:o.value,nome:o.textContent}); o.remove(); e.target.value=""; listaCidades(); };
+$("bSalvar").onclick=()=>{ const n=id=>numero($(id).value), w=id=>$(id).value.split(/[\n,;]/).map(s=>s.trim()).filter(Boolean), a=n("aMin"),b=n("aMax");
+  if(Number.isNaN(a)||Number.isNaN(b)){ alert("Não entendi a faixa de valor. Escreva só números, como 50.000."); return; }
+  if(a!=null&&b!=null&&a>b){ alert("O valor “De” está maior que o “Até”."); return; }
+  if(!rascunho.some(c=>!c.desligada)){ alert("Deixe pelo menos uma cidade marcada."); return; }
+  if(!w("aProdutos").length){ alert("Deixe pelo menos um produto na lista do que você vende."); return; }
+  const novo={estado:$("aEstado").checked,cidades:rascunho,valorMin:a,valorMax:b,produtos:w("aProdutos"),produtosTalvez:w("aTalvez"),fortes:w("aFortes"),fracas:w("aFracas"),ignorar:w("aIgnorar")};
+  for(const k in PADRAO) if(k!=="cidades"&&Array.isArray(PADRAO[k])&&JSON.stringify(novo[k])===JSON.stringify(PADRAO[k])) delete novo[k]; // só guarda o que ele mudou, para uma versão nova do arquivo valer
+  grava("ajustes",novo); $("dAjustes").close(); desenha(); atualizar(false); };
+document.querySelectorAll("[data-fecha]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("bResumo").onclick=()=>{ $("txtResumo").value=textoResumo(); $("bCopiar").textContent="Copiar resumo"; $("dResumo").showModal(); };
+$("bCopiar").onclick=async()=>{ let ok=false; try{ await navigator.clipboard.writeText($("txtResumo").value); ok=true; }catch{ $("txtResumo").select(); ok=document.execCommand("copy"); } $("bCopiar").textContent=ok?"Copiado":"Selecione o texto e copie"; };
+$("bAtualizar").onclick=()=>atualizar(true);
+const FILTROS=["fTipo","fCidade","fPrazo","fMin","fMax","fSemValor","fMarca","fOrdem"];
+FILTROS.forEach(id=>$(id).addEventListener("input",()=>{ $("desfaz").hidden=true; mostrar=LOTE;
+  if(id==="fMarca"){ const ve=!["","nenhuma"].includes($("fMarca").value); // ver as marcadas: mostra todas, sem outro filtro escondendo
+    if(ve){ for(const x of ["fTipo","fCidade","fPrazo","fMin","fMax"]) $(x).value=""; $("fSemValor").checked=true; } else if(!$("fTipo").value) $("fTipo").value="meus"; }
+  desenha(); }));
+$("bLimpar").onclick=()=>{ for(const id of ["fTipo","fCidade","fPrazo","fMin","fMax","fMarca"]) $(id).value=""; $("fTipo").value="meus"; $("fOrdem").value="nota"; $("fSemValor").checked=true; mostrar=LOTE; desenha(); };
+addEventListener("storage",e=>{ if(!e.key?.startsWith(PRE)) return; if(!e.key.endsWith("trava")) desenha(); else if(esperaAba&&(e.newValue===null||e.newValue==="null")){ clearTimeout(esperaAba); desenha(); esperaAba=setTimeout(()=>{ esperaAba=0; atualizar(false); desenha(); },Math.random()*3000); } });
+addEventListener("pagehide",()=>{ if(buscando) grava("trava",null); }); // recarregou ou fechou no meio: não deixa a trava presa
+// Página que fica aberta por dias: acerta os prazos e consulta de novo quando os dados envelhecem.
+function acorda(e){ if(document.hidden){ dormiu=true; return; } if(buscando) acende(); if(!le("uso",{})[hoje()]) uso("aberturas");
+  if(!document.querySelector("dialog[open]")&&(e?.type==="visibilitychange"||!$("lista").contains(document.activeElement))) desenha();
+  const d=guardado(); if(dormiu&&!buscando||!ativas().some(c=>d[c.codigo]?.erro&&Date.now()-d[c.codigo].tentou<30*60e3)) atualizar(false); if(!buscando) dormiu=false; } // se o portal falhou, espera meia hora; se foi a tela que apagou, continua na hora
+document.addEventListener("visibilitychange",acorda); setInterval(()=>acorda(),5*60e3);
+if(matchMedia("(max-width:1000px)").matches) $("filtros").open=false;
+uso("aberturas"); desenha(); atualizar(false); window.radarPronto=true;
+</script>
+<script>
+/* Escrito do jeito antigo de propósito: avisa quando o navegador é velho demais para o programa. */
+if(!window.radarPronto||!window.HTMLDialogElement){ var aviso=document.createElement("p"); aviso.id="velho"; aviso.className="aviso"; aviso.appendChild(document.createTextNode("Este navegador é antigo e o programa pode não funcionar direito. Atualize o celular ou o navegador, ou abra em outro aparelho.")); document.body.insertBefore(aviso,document.body.firstChild); }
+</script>
+</body>
+</html>
